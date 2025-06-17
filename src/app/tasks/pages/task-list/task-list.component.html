@@ -1,0 +1,12 @@
+<h2>Lista de Tareas</h2>
+
+<div *ngIf="loading">Cargando tareas...</div>
+<div *ngIf="error">Hubo un error al cargar las tareas</div>
+
+<ul *ngIf="!loading && !error">
+  <li *ngFor="let task of tasks">
+    <strong>{{ task.name }}</strong> - 
+    <em>{{ task.status }}</em> - 
+    <span>{{ task.dueDate | date: 'shortDate' }}</span>
+  </li>
+</ul>
