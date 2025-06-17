@@ -1,7 +1,7 @@
-import { HttpClient } from '@angular/common/http';
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
+import { TaskService } from '../../services/task.service'; 
+import { Task } from '../../models/task.model';
 @Component({
   selector: 'app-task-list',
   standalone: true,
@@ -9,16 +9,16 @@ import { CommonModule } from '@angular/common';
   templateUrl: './task-list.component.html',
   styleUrls: ['./task-list.component.css']
 })
-export class TaskListComponent implements OnInit {
-  private http = inject(HttpClient);
 
-  tasks: any[] = [];
+export class TaskListComponent implements OnInit {
+  private taskService = inject(TaskService);
+
+  tasks: Task[] = [];
   loading = true;
   error = false;
-  readonly API_URL = 'http://localhost:3000/tasks';
 
   ngOnInit(): void {
-    this.http.get<any[]>(this.API_URL).subscribe({
+    this.taskService.getTasks().subscribe({
       next: (data) => {
         this.tasks = data;
         this.loading = false;
