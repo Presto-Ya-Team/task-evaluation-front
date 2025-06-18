@@ -1,0 +1,38 @@
+<h2>Lista de Tareas</h2>
+
+<div *ngIf="loading" class="loading">
+  Cargando tareas...
+</div>
+
+<div *ngIf="error" class="error">
+    Ocurrió un error al cargar las tareas.
+</div>
+
+<table *ngIf="!loading && !error && tasks.length > 0" class="task-table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Estado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let task of tasks">
+      <td>{{ task.id }}</td>
+      <td>{{ task.name }}</td>
+      <td>
+        <span [ngClass]="{
+          'pending': task.status === 'pending',
+          'in-progress': task.status === 'in-progress',
+          'done': task.status === 'done'
+        }">
+          {{ task.status }}
+        </span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="!loading && !error && tasks.length === 0" class="empty">
+  No hay tareas disponibles.
+</div>
