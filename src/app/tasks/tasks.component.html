@@ -1,0 +1,91 @@
+<div class="min-h-screen bg-gray-50 flex flex-col">
+  <div class="px-4 sm:px-6 lg:px-8 text-center">
+    <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 pt-6 pb-2">
+      Gestión de Tareas
+    </h1>
+    <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base mb-8 px-4">
+      Organiza y da seguimiento a tus tareas pendientes.
+    </p>
+    <div *ngIf="loading" class="text-center text-gray-500 text-sm sm:text-base py-2">
+      Cargando tareas...
+    </div>
+    <div *ngIf="error" class="text-center text-red-500 text-sm sm:text-base py-2">
+      {{ error }}
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !error" class="flex-1 w-full px-2 sm:px-4 pb-4 sm:pb-8">
+    <div class="w-full max-w-[95vw] xl:max-w-[85vw] 2xl:max-w-[80vw] mx-auto h-full">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 h-full">
+        <div class="flex flex-col h-auto md:h-full min-h-0 md:min-h-[50vh] max-h-[80vh] bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+          <h2 class="text-sm font-medium text-gray-500 p-3 sm:p-4 text-left uppercase tracking-wider">
+            Por Hacer
+          </h2>
+          <ul class="flex-1 overflow-y-auto p-2 sm:p-3">
+            <li *ngFor="let task of pendingTasks" class="mb-3">
+              <app-task-card
+                [title]="task.title"
+                [description]="task.description"
+                [dueDate]="task.dueDate"
+                [estimatedTime]="task.estimatedHours + 'h'"
+                [status]="mapStatus(task.status)"
+                [importance]="mapImportance(task.priority)">
+              </app-task-card>
+            </li>
+            <li *ngIf="pendingTasks.length === 0" class="h-full flex items-center justify-center p-4">
+              <div class="text-center text-gray-400 text-sm sm:text-base">
+                Sin tareas por hacer.
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col h-auto md:h-full min-h-0 md:min-h-[70vh] max-h-[80vh] bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+          <h2 class="text-sm font-medium text-gray-500 p-3 sm:p-4 text-left uppercase tracking-wider">
+            En Progreso
+          </h2>
+          <ul class="flex-1 overflow-y-auto p-2 sm:p-3">
+            <li *ngFor="let task of inProgressTasks" class="mb-3">
+              <app-task-card
+                [title]="task.title"
+                [description]="task.description"
+                [dueDate]="task.dueDate"
+                [estimatedTime]="task.estimatedHours + 'h'"
+                [status]="mapStatus(task.status)"
+                [importance]="mapImportance(task.priority)">
+              </app-task-card>
+            </li>
+            <li *ngIf="inProgressTasks.length === 0" class="h-full flex items-center justify-center p-4">
+              <div class="text-center text-gray-400 text-sm sm:text-base">
+                Sin tareas en progreso.
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col h-auto md:h-full min-h-0 md:min-h-[50vh] max-h-[80vh] bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+          <h2 class="text-sm font-medium text-gray-500 p-3 sm:p-4 text-left uppercase tracking-wider">
+            Terminadas
+          </h2>
+          <ul class="flex-1 overflow-y-auto p-2 sm:p-3">
+            <li *ngFor="let task of doneTasks" class="mb-3">
+              <app-task-card
+                [title]="task.title"
+                [description]="task.description"
+                [dueDate]="task.dueDate"
+                [estimatedTime]="task.estimatedHours + 'h'"
+                [status]="mapStatus(task.status)"
+                [importance]="mapImportance(task.priority)">
+              </app-task-card>
+            </li>
+            <li *ngIf="doneTasks.length === 0" class="h-full flex items-center justify-center p-4">
+              <div class="text-center text-gray-400 text-sm sm:text-base">
+                Sin tareas terminadas.
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
