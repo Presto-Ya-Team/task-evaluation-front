@@ -1,1 +1,107 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0;
+  padding: 2rem;
+  background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+  font-family: 'Poppins', sans-serif;
+  color: #1f2937;
+}
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h2 {
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 2rem;
+  font-weight: 600;
+  color: #1e293b;
+  letter-spacing: 1px;
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 90%;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease-in-out;
+}
+
+th, td {
+  padding: 1.2rem 1.5rem;
+  text-align: left;
+  border: 1px solid #e2e8f0;
+}
+
+th {
+  background-color: #f1f5f9;
+  font-weight: 700; /* más negrita */
+  color: #1e293b;
+  font-size: 13px;
+  border-bottom: 1px solid #e2e8f0;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+td {
+  font-size: 15px;
+  color: #334155;
+  font-weight: 500; /* un poco más marcada */
+  border-bottom: 1px solid #f1f5f9;
+  line-height: 1.6;
+  transition: background-color 0.3s ease;
+}
+
+
+tr:hover td {
+  background-color: #f8fafc;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.status-pill {
+  padding: 0.4em 1em;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-done {
+  background-color: #d1fae5;
+  color: #10b981;
+}
+
+.status-pending {
+  background-color: #fee2e2;
+  color: #ef4444;
+}
+
+.status-inprogress {
+  background-color: #fef3c7;
+  color: #f59e0b;
+}
+
+.status-pill::before {
+  content: '●';
+  font-size: 0.8em;
+  vertical-align: middle;
+}
+td span.word {
+  display: inline-block;
+  margin: 0 3px;
+  padding: 2px 4px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background-color: #f8fafc;
+}

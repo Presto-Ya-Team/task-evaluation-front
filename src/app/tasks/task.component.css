@@ -1,0 +1,75 @@
+body {
+  margin: 0;
+  padding: 2rem;
+  background-color: #f5f6fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+h2 {
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 2rem;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+table {
+  border-collapse: collapse;
+  width: 95%;
+  margin: 0 auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+th, td {
+  padding: 1rem;
+  text-align: left;
+}
+
+th {
+  background-color: #f6f9fc;
+  font-weight: 600;
+  color: #333;
+  font-size: 15px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+td {
+  font-size: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+tr:hover {
+  background-color: #f9fbff;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.status-pill {
+  padding: 0.35em 0.75em;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-block;
+  text-transform: capitalize;
+}
+
+.status-done {
+  background-color: #e6f9ec;
+  color: #27ae60;
+}
+
+.status-pending {
+  background-color: #ffeaea;
+  color: #c0392b;
+}
+
+.status-inprogress {
+  background-color: #fff5e6;
+  color: #e67e22;
+}

@@ -1,0 +1,40 @@
+<div *ngIf="error; else showTasks">
+  <p style="color: red; text-align: center; font-weight: bold;">❌ Error al cargar las tareas. Intenta más tarde.</p>
+</div>
+
+<ng-template #showTasks>
+  <div *ngIf="tasks$ | async as tasks; else loading">
+    <h2 class="title">Lista de Tareas</h2>
+
+    <table class="task-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Fecha límite</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let task of tasks">
+          <td>{{ task.id }}</td>
+          <td>{{ task.name }}</td>
+          <td>{{ task.dueDate | date: 'yyyy-MM-dd' }}</td>
+          <td>
+            <span class="status-pill" [ngClass]="{
+              'status-done': task.status === 'DONE',
+              'status-pending': task.status === 'PENDING',
+              'status-inprogress': task.status === 'IN_PROGRESS'
+            }">
+              ● {{ task.status }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #loading>
+    <p style="text-align: center;">⌛ Cargando tareas...</p>
+  </ng-template>
+</ng-template>
