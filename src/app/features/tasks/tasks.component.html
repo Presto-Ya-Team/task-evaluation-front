@@ -1,0 +1,24 @@
+<section class="tasks">
+    <header class="hdr">
+        <h1>Tasks</h1>
+        <button (click)="reload()" [disabled]="loading()">Recargar</button>
+    </header>
+
+    <div *ngIf="loading()" class="state">Cargando tareas…</div>
+    <div *ngIf="error()" class="state error">Error: {{ error() }}</div>
+
+    <ul *ngIf="!loading() && !error()" class="list">
+        <li *ngFor="let t of tasks(); trackBy: trackById" class="item">
+            <div class="title">
+                <strong>{{ t.name }}</strong>
+                <span class="chip" [class.pend]="t.status==='PENDING'" [class.prog]="t.status==='IN_PROGRESS'"
+                    [class.done]="t.status==='DONE'">
+                    {{ t.status }}
+                </span>
+            </div>
+            <div class="meta">
+                Vence: {{ t.dueDate | date:'mediumDate' }}
+            </div>
+        </li>
+    </ul>
+</section>
