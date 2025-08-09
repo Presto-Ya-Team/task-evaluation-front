@@ -1,0 +1,73 @@
+.tasks { 
+    padding: 1rem; 
+    max-width: 720px; 
+    margin: 0 auto; 
+}
+.hdr { 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    gap: .5rem; 
+    margin-bottom: 1rem; 
+}
+button { 
+    padding: .4rem .8rem; 
+    border: 1px solid #ddd; 
+    border-radius: .4rem; 
+    cursor: pointer; 
+}
+button[disabled] { 
+    opacity: .6; 
+    cursor: not-allowed; 
+}
+.state { 
+    padding: .75rem; 
+    background: #f7f7f7; 
+    border: 1px solid #eee; 
+    border-radius: .5rem; 
+}
+.state.error { 
+    color: #b00020; 
+    background: #fff4f4; 
+    border-color: #ffd6d6; 
+}
+.list { 
+    list-style: none; 
+    padding: 0; margin: 0; 
+    display: grid; 
+    gap: .75rem; 
+}
+.item { 
+    padding: .75rem; 
+    border: 1px solid #eee; 
+    border-radius: .6rem; 
+}
+.title { 
+    display: flex; 
+    align-items: center; 
+    gap: .5rem; 
+    justify-content: space-between; 
+}
+.meta { 
+    color: #666; 
+    font-size: .9rem; 
+    margin-top: .25rem; 
+}
+.chip { 
+    padding: .15rem .5rem; 
+    border-radius: 999px; 
+    font-size: .75rem; 
+    border: 1px solid transparent; 
+}
+.chip.pend { 
+    background: #fff7e6; 
+    border-color: #ffe2ad; 
+}
+.chip.prog { 
+    background: #eaf4ff; 
+    border-color: #cfe6ff; 
+}
+.chip.done { 
+    background: #eaf9ea; 
+    border-color: #c9f0c9; 
+}
