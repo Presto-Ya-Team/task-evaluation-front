@@ -7,6 +7,14 @@
   vertical-align: middle;
 }
 
+.desktop-view {
+  display: block;
+}
+
+.mobile-view {
+  display: none;
+}
+
 .task-list-container {
   display: flex;
   flex-direction: column;
@@ -56,5 +64,43 @@
 @media (min-width: 1024px) {
   .task-table {
     width: 950px;
+  }
+}
+
+@media screen and (max-width: 960px) {
+  .desktop-view {
+    display: none;
+  }
+
+  .mobile-view {
+    display: block;
+  }
+
+  .card-title {
+    padding: 0 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .cards-container {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1rem;
+  }
+
+  .card-container {
+    padding: 0.5rem;
+  }
+
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.5rem;
+  }
+
+  .content-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    column-gap: 0.5rem;
   }
 }

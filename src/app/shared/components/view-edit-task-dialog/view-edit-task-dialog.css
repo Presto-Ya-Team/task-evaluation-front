@@ -19,3 +19,11 @@
 .description-input {
   height: 120px;
 }
+
+@media screen and (max-width: 960px) {
+  .task-form {
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+  }
+}

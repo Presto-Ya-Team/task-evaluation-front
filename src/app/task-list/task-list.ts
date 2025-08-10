@@ -12,12 +12,12 @@ import { MatTooltip, MatTooltipModule } from '@angular/material/tooltip';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
+import { MatCardModule } from '@angular/material/card';
 import { AddTaskDialog } from '../shared/components/add-task-dialog/add-task-dialog';
 import { ViewEditTaskDialog } from '../shared/components/view-edit-task-dialog/view-edit-task-dialog';
 import { Task } from '../shared/models/task.model';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Actions, ofType } from '@ngrx/effects';
-import { MatSortModule } from '@angular/material/sort';
 
 @Component({
   selector: 'app-task-list',
@@ -25,7 +25,7 @@ import { MatSortModule } from '@angular/material/sort';
     AsyncPipe,
     DatePipe,
     MatTableModule,
-    MatSortModule,
+    MatCardModule,
     MatProgressSpinnerModule,
     MatCheckboxModule,
     MatTooltipModule,

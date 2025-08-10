@@ -13,98 +13,176 @@
       <mat-icon>add_2</mat-icon>
     </button>
   </div>
-  <table
-    mat-table
-    matSort
-    class="task-table"
-    [dataSource]="(tasks$ | async) ?? []"
-  >
-    <ng-container matColumnDef="title">
-      <th
-        mat-header-cell
-        mat-sort-header
-        *matHeaderCellDef
-      >
-        Title
-      </th>
-      <td
-        mat-cell
-        *matCellDef="let task"
-      >
-        {{task.title}}
-      </td>
-    </ng-container>
-    <ng-container matColumnDef="description">
-      <th
-        mat-header-cell
-        *matHeaderCellDef
-      >
-        Description
-      </th>
-      <td
-        mat-cell
-        *matCellDef="let task"
-      >
-        <span class="task-description">{{task.description}}</span>
-      </td>
-    </ng-container>
-    <ng-container matColumnDef="createdAt">
-      <th
-        mat-header-cell
-        *matHeaderCellDef
-      >
-        Created At
-      </th>
-      <td
-        mat-cell
-        *matCellDef="let task"
-      >
-        {{task.createdAt | date: 'mediumDate'}}
-      </td>
-    </ng-container>
-    <ng-container matColumnDef="updatedAt">
-      <th
-        mat-header-cell
-        *matHeaderCellDef
-      >
-        Updated At
-      </th>
-      <td
-        mat-cell
-        *matCellDef="let task"
-      >
-        {{task.updatedAt | date: 'mediumDate'}}
-      </td>
-    </ng-container>
-    <ng-container matColumnDef="completed">
-      <th
-        mat-header-cell
-        *matHeaderCellDef
-      >
-        Completed
-      </th>
-      <td
-        mat-cell
-        *matCellDef="let task"
-      >
-        <mat-checkbox
-          (change)="checkboxToggle(task.id, $event)"
-          [checked]="task.completed"
-          [disabled]="loading"
-        ></mat-checkbox>
-      </td>
-    </ng-container>
-    <ng-container matColumnDef="actions">
-      <th
-        mat-header-cell
-        *matHeaderCellDef
-      >
-        &nbsp;
-      </th>
-      <td
-        mat-cell
-        *matCellDef="let task"
-      >
+  <div class="table-container desktop-view">
+    <table
+      mat-table
+      matSort
+      class="task-table"
+      [dataSource]="(tasks$ | async) ?? []"
+    >
+      <ng-container matColumnDef="title">
+        <th
+          mat-header-cell
+          mat-sort-header
+          *matHeaderCellDef
+        >
+          Title
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let task"
+        >
+          {{task.title}}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="description">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+        >
+          Description
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let task"
+        >
+          <span class="task-description">{{task.description}}</span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="createdAt">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+        >
+          Created At
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let task"
+        >
+          {{task.createdAt | date: 'mediumDate'}}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="updatedAt">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+        >
+          Updated At
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let task"
+        >
+          {{task.updatedAt | date: 'mediumDate'}}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="completed">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+        >
+          Completed
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let task"
+        >
+          <mat-checkbox
+            (change)="checkboxToggle(task.id, $event)"
+            [checked]="task.completed"
+            [disabled]="loading"
+          ></mat-checkbox>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+        >
+          &nbsp;
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let task"
+        >
+          @if (loading && task.id === pendingTaskId) {
+          <mat-spinner diameter="25"></mat-spinner>
+          } @else {
+          <button
+            mat-icon-button
+            type="button"
+            class="action-button"
+            matTooltip="view"
+            aria-label="view task"
+            [disabled]="loading"
+            (click)="openViewEditDialog(task, true)"
+          >
+            <mat-icon class="action-icon">visibility</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            type="button"
+            class="action-button"
+            matTooltip="edit"
+            aria-label="edit task"
+            [disabled]="loading"
+            (click)="openViewEditDialog(task, false)"
+          >
+            <mat-icon class="action-icon">edit_sqaure</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            type="button"
+            class="action-button"
+            matTooltip="delete"
+            aria-label="delete task"
+            [disabled]="loading"
+            (click)="deleteTask(task.id)"
+          >
+            <mat-icon class="action-icon">delete</mat-icon>
+          </button>
+          }
+        </td>
+      </ng-container>
+
+      <tr
+        mat-header-row
+        *matHeaderRowDef="displayColumns"
+      ></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: displayColumns;"
+      ></tr>
+    </table>
+  </div>
+  <div class="cards-container mobile-view">
+    @for (task of tasks$ | async; track task.id) {
+    <mat-card class="card-container">
+      <mat-card-title class="card-title"> {{ task.title }} </mat-card-title>
+      <mat-card-content class="card-content">
+        <div class="content-row">
+          <strong>Description:</strong>
+          {{ task.description }}
+        </div>
+        <div class="content-row">
+          <strong>Created:</strong> {{ task.createdAt | date: 'longDate' }}
+        </div>
+        @if (task.updatedAt) {
+        <div class="content-row">
+          <strong>Updated:</strong> {{ task.updatedAt | date: 'longDate' }}
+        </div>
+        }
+        <div class="content-row">
+          <strong>Completed:</strong>
+          <mat-checkbox
+            (change)="checkboxToggle(task.id, $event)"
+            [checked]="task.completed"
+            [disabled]="loading"
+          ></mat-checkbox>
+        </div>
+      </mat-card-content>
+      <mat-card-actions>
         @if (loading && task.id === pendingTaskId) {
         <mat-spinner diameter="25"></mat-spinner>
         } @else {
@@ -142,16 +220,8 @@
           <mat-icon class="action-icon">delete</mat-icon>
         </button>
         }
-      </td>
-    </ng-container>
-
-    <tr
-      mat-header-row
-      *matHeaderRowDef="displayColumns"
-    ></tr>
-    <tr
-      mat-row
-      *matRowDef="let row; columns: displayColumns;"
-    ></tr>
-  </table>
+      </mat-card-actions>
+    </mat-card>
+    }
+  </div>
 </div>
