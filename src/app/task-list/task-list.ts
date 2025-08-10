@@ -1,8 +1,5 @@
 import { Component, inject, OnDestroy, OnInit } from '@angular/core';
-import { TaskState } from '../store/tasks/tasks.state';
 import { Store } from '@ngrx/store';
-import { deleteTask, deleteTaskFailure, loadTasks, updateTask } from '../store/tasks/tasks.actions';
-import { selectAllTasks, selectTasksLoading } from '../store/tasks/tasks.selectors';
 import { Subject, takeUntil } from 'rxjs';
 import { MatTableModule } from '@angular/material/table';
 import { AsyncPipe, DatePipe } from '@angular/common';
@@ -13,11 +10,14 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
 import { MatCardModule } from '@angular/material/card';
-import { AddTaskDialog } from '../shared/components/add-task-dialog/add-task-dialog';
-import { ViewEditTaskDialog } from '../shared/components/view-edit-task-dialog/view-edit-task-dialog';
-import { Task } from '../shared/models/task.model';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Actions, ofType } from '@ngrx/effects';
+import { ViewEditTaskDialog } from '@shared/components/view-edit-task-dialog/view-edit-task-dialog';
+import { selectAllTasks, selectTasksLoading } from '@store/tasks/tasks.selectors';
+import { TaskState } from '@store/tasks/tasks.state';
+import { deleteTask, deleteTaskFailure, loadTasks, updateTask } from '@store/tasks/tasks.actions';
+import { AddTaskDialog } from '@shared/components/add-task-dialog/add-task-dialog';
+import { Task } from '@shared/models/task.model';
 
 @Component({
   selector: 'app-task-list',

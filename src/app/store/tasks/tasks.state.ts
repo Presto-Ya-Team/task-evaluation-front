@@ -1,5 +1,5 @@
 import { createEntityAdapter, EntityState } from '@ngrx/entity';
-import { Task } from '../../shared/models/task.model';
+import { Task } from '@shared/models/task.model';
 
 export interface TaskState extends EntityState<Task> {
   loading: boolean;

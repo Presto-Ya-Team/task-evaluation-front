@@ -18,15 +18,11 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { Subject, takeUntil, take } from 'rxjs';
-import { TaskState } from 'zone.js/lib/zone-impl';
-import {
-  updateTask,
-  updateTaskSuccess,
-  updateTaskFailure,
-} from '../../../store/tasks/tasks.actions';
-import { selectTasksLoading } from '../../../store/tasks/tasks.selectors';
+import { updateTask, updateTaskSuccess, updateTaskFailure } from '@store/tasks/tasks.actions';
+import { selectTasksLoading } from '@store/tasks/tasks.selectors';
 import { AddTaskDialog } from '../add-task-dialog/add-task-dialog';
 import { DatePipe } from '@angular/common';
+import { TaskState } from '@store/tasks/tasks.state';
 
 @Component({
   selector: 'app-view-edit-task-dialog',

@@ -12,18 +12,14 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatInput } from '@angular/material/input';
 import { MatFormFieldModule, MatLabel } from '@angular/material/form-field';
 import { Actions, ofType } from '@ngrx/effects';
-import { TaskState } from '../../../store/tasks/tasks.state';
+import { TaskState } from '@store/tasks/tasks.state';
 import { Store } from '@ngrx/store';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import {
-  createTask,
-  createTaskFailure,
-  createTaskSuccess,
-} from '../../../store/tasks/tasks.actions';
-import { Task } from '../../models/task.model';
+import { createTask, createTaskFailure, createTaskSuccess } from '@store/tasks/tasks.actions';
+import { Task } from '@shared/models/task.model';
 import { Subject, take, takeUntil } from 'rxjs';
-import { selectTasksLoading } from '../../../store/tasks/tasks.selectors';
+import { selectTasksLoading } from '@store/tasks/tasks.selectors';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({

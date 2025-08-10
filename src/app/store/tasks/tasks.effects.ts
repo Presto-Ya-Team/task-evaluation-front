@@ -17,10 +17,9 @@ import {
   updateTaskSuccess,
   updateTaskFailure,
 } from './tasks.actions';
-
-import { Task } from '../../shared/models/task.model';
-import { TaskService } from '../../shared/services/tasks.service';
-import { ApiErrorResponse } from '../../shared/models/api-response';
+import { TaskService } from '@shared/services/tasks.service';
+import { ApiErrorResponse } from '@shared/models/api-response';
+import { Task } from '@shared/models/task.model';
 
 @Injectable()
 export class TasksEffects {

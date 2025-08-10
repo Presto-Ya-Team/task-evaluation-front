@@ -1,7 +1,6 @@
 import { createAction, props } from '@ngrx/store';
-import { ApiErrorResponse } from '../../shared/models/api-response';
-
-import { Task } from '../../shared/models/task.model';
+import { ApiErrorResponse } from '@shared/models/api-response';
+import { Task } from '@shared/models/task.model';
 
 export const loadTasks = createAction('[Tasks] Load Tasks');
 export const loadTasksSuccess = createAction(
