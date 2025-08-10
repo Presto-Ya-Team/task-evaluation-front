@@ -1,0 +1,60 @@
+.task-description {
+  display: inline-block;
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.task-list-container {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.5rem;
+}
+
+.add-button-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.add-task-button {
+  border: 2px solid #ccc;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.task-table {
+  border: 1px solid #ccc;
+}
+
+.task-table .mat-mdc-header-cell {
+  font-weight: bold;
+}
+
+.action-button {
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.action-button:active,
+.add-task-button:active {
+  transform: scale(0.9);
+}
+
+.task-table ::ng-deep .mat-column-completed {
+  text-align: center;
+}
+
+::ng-deep .action-button.mat-mdc-icon-button {
+  padding: 10px;
+}
+
+@media (min-width: 1024px) {
+  .task-table {
+    width: 950px;
+  }
+}

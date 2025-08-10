@@ -1,0 +1,21 @@
+.dialog-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  width: 375px;
+}
+
+.header-container {
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.description-input {
+  height: 120px;
+}
