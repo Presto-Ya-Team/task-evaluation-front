@@ -1,0 +1,11 @@
+.dialog-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+}
