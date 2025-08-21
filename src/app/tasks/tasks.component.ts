@@ -22,7 +22,7 @@ export class TasksComponent implements OnInit {
 
   getTasks() {
     this.loading = true;
-    console.log('getting tasks');
+    //console.log('getting tasks');
     this.httclient.get<Task[]>(this.APIURL).subscribe({
       next: (data) => {
         this.tasks = data;
