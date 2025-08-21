@@ -3,13 +3,22 @@
 </div>
 
 <div *ngIf="!loading">
-    <p *ngIf="error"> Sorry! An error ocurred getting tasks!</p>
-    <ul *ngIf="tasks.length">
-        <li *ngFor="let task of tasks">
-            <p>{{ task.name }}</p>
-            <p>{{ task.dueDate }}</p>
-            <p>{{ task.status }}</p>        
-        </li>
-    </ul>
-    <p *ngIf="tasks.length">You don't have task at this moment!</p>
+    <div *ngIf="error">
+        <p> Sorry! An error ocurred getting tasks!</p>
+        <button (click)="getTasks()">Reload</button>
+    </div>
+
+    <div *ngIf="!error">
+        <div *ngIf="tasks.length === 0">
+            <p>No tienes tareas en este momento.</p>
+        </div>
+
+        <ul *ngIf="tasks.length > 0">
+            <li *ngFor="let task of tasks">
+                <h3>{{ task.name }}</h3>
+                <p><strong>Date:</strong> {{ formartDate(task.due_date) }}</p>
+                <p><strong>State:</strong> {{ task.status }}</p>
+            </li>
+        </ul>
+    </div>
 </div>

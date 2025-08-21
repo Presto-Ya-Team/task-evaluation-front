@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from "@angular/common";
+import { Task } from '../models/task.model';
 @Component({
   selector: 'app-tasks',
   standalone: true,
@@ -8,29 +9,34 @@ import { CommonModule } from "@angular/common";
   templateUrl: './tasks.component.html',
   styleUrl: './tasks.component.css'
 })
-export class TasksComponent {
+export class TasksComponent implements OnInit {
   httclient = inject(HttpClient);
-  tasks: any[] = [];
+  tasks: Task[] = [];
   APIURL = 'http://localhost:3000/tasks';
   loading: boolean = false;
   error: boolean = false;
 
-  constructor(){
+  ngOnInit() {
     this.getTasks();
   }
 
-  async getTasks() {
+  getTasks() {
     this.loading = true;
     console.log('getting tasks');
-    this.httclient.get<any[]>(this.APIURL).subscribe({
+    this.httclient.get<Task[]>(this.APIURL).subscribe({
       next: (data) => {
         this.tasks = data;
+        this.loading = false;
       },
       error: (error) => {
         console.error('Error getting tasks', error);
         this.error =true;
+        this.loading = false;
       }
     });
-    this.loading = false;
+  }
+
+  formartDate(dateString: string): string {
+    return new Date(dateString).toLocaleDateString('es-ES');
   }
 }
