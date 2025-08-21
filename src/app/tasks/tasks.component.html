@@ -1,1 +1,15 @@
-<p>tasks works!</p>
+<div *ngIf="loading">
+    <p>Waiting for Tasks!</p>
+</div>
+
+<div *ngIf="!loading">
+    <p *ngIf="error"> Sorry! An error ocurred getting tasks!</p>
+    <ul *ngIf="tasks.length">
+        <li *ngFor="let task of tasks">
+            <p>{{ task.name }}</p>
+            <p>{{ task.dueDate }}</p>
+            <p>{{ task.status }}</p>        
+        </li>
+    </ul>
+    <p *ngIf="tasks.length">You don't have task at this moment!</p>
+</div>
