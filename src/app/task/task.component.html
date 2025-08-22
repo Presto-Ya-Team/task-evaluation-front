@@ -1,0 +1,23 @@
+<div *ngIf="loading">Cargando tasks...</div>
+<div *ngIf="error">{{ error }}</div>
+
+<table *ngIf="!loading && !error && tasks.length">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let task of tasks">
+      <td>{{ task.id }}</td>
+      <td>{{ task.name }}</td>
+      <td>{{ task.status }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="!loading && !error && tasks.length === 0">
+  No hay tasks disponibles.
+</div>

@@ -1,3 +1,5 @@
 import { Routes } from '@angular/router';
-
-export const routes: Routes = [];
+import { TasksComponent } from './task/task.component';
+export const routes: Routes = [
+     { path: '', component: TasksComponent }
+];
